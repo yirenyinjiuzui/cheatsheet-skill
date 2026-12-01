@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+output/
+.verification/
+*.aux
+*.log
+*.synctex.gz
+.DS_Store

@@ -1,0 +1,4 @@
+interface:
+  display_name: "双语考试小抄"
+  short_description: "根据课件生成两页四栏中英双语考试小抄，黑白打印并验证安全边距"
+  default_prompt: "使用 $bilingual-exam-cheatsheet，根据我的课件、考试范围和题型生成两页 A4 横版四栏黑白双语小抄，并验证公式、字体及四周 5 mm 安全距离。"

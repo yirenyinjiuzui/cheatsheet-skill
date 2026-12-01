@@ -1,0 +1,58 @@
+% Compile with XeLaTeX. Replace both INSERT markers before delivery.
+\RequirePackage{fix-cm}
+\documentclass[10pt,a4paper,landscape]{article}
+% A 0.2 mm layout guard keeps glyph/line extents within the 5 mm safe area.
+\usepackage[margin=5.2mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,multicol,xcolor}
+\IfFontExistsTF{TeX Gyre Heros}{\setmainfont{TeX Gyre Heros}}{\setmainfont{Latin Modern Sans}}
+\IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont{Noto Sans CJK SC}}{
+  \IfFontExistsTF{Microsoft YaHei}{\setCJKmainfont{Microsoft YaHei}}{
+    \IfFontExistsTF{Source Han Sans SC}{\setCJKmainfont{Source Han Sans SC}}{
+      \IfFontExistsTF{PingFang SC}{\setCJKmainfont{PingFang SC}}{
+        \PackageError{cheatsheet}{No supported Chinese font found}{Install a CJK font or set its installed name in the source.}
+      }
+    }
+  }
+}
+\xeCJKsetup{PunctStyle=plain}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{2.5mm}
+\setlength{\columnseprule}{0.2pt}
+\def\columnseprulecolor{\color{black!25}}
+\setlength{\multicolsep}{0pt}
+\setlength{\fboxsep}{1pt}
+\setlength{\fboxrule}{0.2pt}
+\setlength{\tabcolsep}{2pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\abovedisplayskip}{1.5pt}
+\setlength{\belowdisplayskip}{1.5pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{1pt}
+\DeclareMathSizes{6.5}{6.5}{5}{4}
+\newcommand{\head}[1]{%
+  \par\addvspace{2pt}\noindent
+  \colorbox{black!20}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \fontsize{7.4}{8.3}\selectfont\bfseries\strut #1}}\par\nobreak\vspace{1pt}}
+\newcommand{\bi}[2]{%
+  \begingroup\interlinepenalty=10000
+  #1\par\nobreak{\fontsize{5.5}{6.3}\selectfont #2\par}%
+  \endgroup\vspace{0.6pt}}
+\newcommand{\key}[1]{\colorbox{black!10}{\textbf{#1}}}
+\newcommand{\eq}[1]{\[#1\]}
+\newcommand{\important}[1]{%
+  \par\noindent\fcolorbox{black!55}{black!6}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}\par\vspace{1pt}}
+\raggedcolumns
+\begin{document}
+\fontsize{6.5}{7.4}\selectfont
+\begin{multicols}{4}
+%% INSERT_PAGE_1_CONTENT
+\end{multicols}
+\newpage
+\fontsize{6.5}{7.4}\selectfont
+\begin{multicols}{4}
+%% INSERT_PAGE_2_CONTENT
+\end{multicols}
+\end{document}
